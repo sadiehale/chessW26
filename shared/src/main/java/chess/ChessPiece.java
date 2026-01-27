@@ -125,7 +125,7 @@ public class ChessPiece {
                 }
             }
         }else if(getPieceType() == PieceType.BISHOP){
-            int[][] bishop = {{+1, +1}, {-1, +1}, {-1, +1}, {-1, -1}};
+            int[][] bishop = {{+1, +1}, {+1, -1}, {-1, +1}, {-1, -1}};
             for(int[] option : bishop){
                 int newRow = row;
                 int newCol = col;
@@ -148,7 +148,7 @@ public class ChessPiece {
                 }
             }
         }else if(getPieceType() == PieceType.QUEEN){
-            int[][] queen = {{+1, 0}, {-1, 0}, {0, +1}, {0, -1}, {+1, +1}, {-1, +1}, {-1, +1}, {-1, -1}};
+            int[][] queen = {{+1, 0}, {-1, 0}, {0, +1}, {0, -1}, {+1, +1}, {+1, -1}, {-1, +1}, {-1, -1}};
             for(int[] option : queen){
                 int newRow = row;
                 int newCol = col;
@@ -194,7 +194,7 @@ public class ChessPiece {
                 if(inBounds(newRow, newCol)){
                     ChessPosition newPosition = new ChessPosition(newRow, newCol);
                     if (board.getPiece(newPosition) == null) {
-                        if ((newRow == 8 && board.getPiece(myPosition).color == ChessGame.TeamColor.WHITE) || (newRow == 1 && board.getPiece(newPosition).color == ChessGame.TeamColor.BLACK)) {
+                        if ((newRow == 8 && this.color == ChessGame.TeamColor.WHITE) || (newRow == 1 && this.color == ChessGame.TeamColor.BLACK)) {
                             moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.QUEEN));
                             moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.ROOK));
                             moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.BISHOP));
@@ -212,8 +212,8 @@ public class ChessPiece {
                 int newCol = col + option[1];
                 if (inBounds(newRow, newCol)){
                     ChessPosition newPosition = new ChessPosition(newRow,newCol);
-                    if(board.getPiece(newPosition) != null && board.getPiece(newPosition).color != this.color){
-                        if ((newRow == 8 && board.getPiece(myPosition).color == ChessGame.TeamColor.WHITE) || (newRow == 1 && board.getPiece(newPosition).color == ChessGame.TeamColor.BLACK)) {
+                    if(board.getPiece(newPosition) != null && board.getPiece(newPosition).color != board.getPiece(myPosition).color){
+                        if ((newRow == 8 && this.color == ChessGame.TeamColor.WHITE) || (newRow == 1 && this.color == ChessGame.TeamColor.BLACK)) {
                             moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.QUEEN));
                             moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.ROOK));
                             moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.BISHOP));
