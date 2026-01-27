@@ -73,6 +73,20 @@ public class ChessPiece {
      * @return Collection of valid moves
      */
     public Collection<ChessMove> pieceMoves(ChessBoard board, ChessPosition myPosition) {
-        throw new RuntimeException("Not implemented");
+
+    }
+
+    public boolean inBounds(int row, int col){
+        return row >=1 && row <=8 && col >=1 && col <=8;
+    }
+    public boolean checkMove(ChessPosition pos, ChessBoard board){
+        int row = pos.getRow();
+        int col = pos.getColumn();
+        if(!inBounds(row, col)){
+            return false;
+        }else{
+            ChessPiece checkPos = board.getPiece(pos);
+            return checkPos == null || checkPos.color != this.color;
+        }
     }
 }
