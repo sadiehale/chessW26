@@ -1,5 +1,6 @@
 package chess;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Objects;
 
@@ -73,7 +74,34 @@ public class ChessPiece {
      * @return Collection of valid moves
      */
     public Collection<ChessMove> pieceMoves(ChessBoard board, ChessPosition myPosition) {
-
+        Collection<ChessMove> moveOptions = new ArrayList<>();
+        int row = myPosition.getRow();
+        int col = myPosition.getColumn();
+        if(getPieceType() == PieceType.KING){
+            int[][] king = {{+1,0},{-1,0},{0,+1},{0,-1},{+1,+1},{+1,-1},{-1,+1},{-1,-1}};
+            for(int[] option : king){
+                int newRow = row + option[0];
+                int newCol = col + option[1];
+                if(inBounds(newRow, newCol)){
+                    ChessPosition newPosition = new ChessPosition(newRow, newCol);
+                    if (checkMove(newPosition,board)){
+                        moveOptions.add(new ChessMove(myPosition, newPosition, null));
+                    }
+                }
+            }
+        }else if(getPieceType() == PieceType.KNIGHT){
+            int[][] knight = {{+2, +1}, {+2, -1}, {-2, +1}, {-2, -1}, {+1, +2}, {+1, -2}, {-1, +2}, {-1, -2}};
+            for(int[] option : knight){
+                int newRow = row + option[0];
+                int newCol = col + option[1];
+                if(inBounds(newRow, newCol)){
+                    ChessPosition newPosition = new ChessPosition(newRow, newCol);
+                    if (checkMove(newPosition,board)){
+                        moveOptions.add(new ChessMove(myPosition,newPosition, null));
+                    }
+                }
+            }
+        }
     }
 
     public boolean inBounds(int row, int col){
