@@ -101,7 +101,77 @@ public class ChessPiece {
                     }
                 }
             }
+        }else if(getPieceType() == PieceType.ROOK){
+            int[][] rook = {{+1, 0}, {-1, 0}, {0, +1}, {0, -1}};
+            for(int[] option : rook){
+                int newRow = row;
+                int newCol = col;
+                while(true){
+                    if(!inBounds(newRow,newCol)){
+                        break;
+                    }else{
+                        newRow += option[0];
+                        newCol += option[1];
+                        ChessPosition newPosition = new ChessPosition(newRow,newCol);
+                        if(checkMove(newPosition,board)){
+                            moveOptions.add(new ChessMove(myPosition,newPosition,null));
+                            if(board.getPiece(newPosition) != null){
+                                break;
+                            }
+                        }else{
+                            break;
+                        }
+                    }
+                }
+            }
+        }else if(getPieceType() == PieceType.BISHOP){
+            int[][] bishop = {{+1, +1}, {-1, +1}, {-1, +1}, {-1, -1}};
+            for(int[] option : bishop){
+                int newRow = row;
+                int newCol = col;
+                while(true){
+                    if(!inBounds(newRow,newCol)){
+                        break;
+                    }else{
+                        newRow += option[0];
+                        newCol += option[1];
+                        ChessPosition newPosition = new ChessPosition(newRow,newCol);
+                        if(checkMove(newPosition,board)){
+                            moveOptions.add(new ChessMove(myPosition,newPosition,null));
+                            if(board.getPiece(newPosition) != null){
+                                break;
+                            }
+                        }else{
+                            break;
+                        }
+                    }
+                }
+            }
+        }else if(getPieceType() == PieceType.QUEEN){
+            int[][] queen = {{+1, 0}, {-1, 0}, {0, +1}, {0, -1}, {+1, +1}, {-1, +1}, {-1, +1}, {-1, -1}};
+            for(int[] option : queen){
+                int newRow = row;
+                int newCol = col;
+                while(true){
+                    if(!inBounds(newRow,newCol)){
+                        break;
+                    }else{
+                        newRow += option[0];
+                        newCol += option[1];
+                        ChessPosition newPosition = new ChessPosition(newRow,newCol);
+                        if(checkMove(newPosition,board)){
+                            moveOptions.add(new ChessMove(myPosition,newPosition,null));
+                            if(board.getPiece(newPosition) != null){
+                                break;
+                            }
+                        }else{
+                            break;
+                        }
+                    }
+                }
+            }
         }
+        return moveOptions;
     }
 
     public boolean inBounds(int row, int col){
