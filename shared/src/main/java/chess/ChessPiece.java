@@ -170,6 +170,60 @@ public class ChessPiece {
                     }
                 }
             }
+        }else if(getPieceType() == PieceType.PAWN){
+            int[][] pawn;
+            int[][] pawn_capt;
+            if(board.getPiece(myPosition).color == ChessGame.TeamColor.WHITE){
+                pawn_capt = new int[][] {{+1,+1},{+1,-1}};
+                if(row == 2){
+                    pawn = new int[][] {{+1,0},{+2,0}};
+                }else{
+                    pawn = new int[][] {{+1,0}};
+                }
+            }else{
+                pawn_capt = new int[][] {{-1,-1},{-1,+1}};
+                if(row == 7){
+                    pawn = new int[][] {{-1,0},{-2,0}};
+                }else{
+                    pawn = new int[][] {{-1,0}};
+                }
+            }
+            for (int[] option : pawn){
+                int newRow = row + option[0];
+                int newCol = col + option[1];
+                if(inBounds(newRow, newCol)){
+                    ChessPosition newPosition = new ChessPosition(newRow, newCol);
+                    if (board.getPiece(newPosition) == null) {
+                        if ((newRow == 8 && board.getPiece(myPosition).color == ChessGame.TeamColor.WHITE) || (newRow == 1 && board.getPiece(newPosition).color == ChessGame.TeamColor.BLACK)) {
+                            moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.QUEEN));
+                            moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.ROOK));
+                            moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.BISHOP));
+                            moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.KNIGHT));
+                        } else {
+                            moveOptions.add(new ChessMove(myPosition, newPosition, null));
+                        }
+                    }else{
+                        break;
+                    }
+                }
+            }
+            for(int[] option: pawn_capt){
+                int newRow = row + option[0];
+                int newCol = col + option[1];
+                if (inBounds(newRow, newCol)){
+                    ChessPosition newPosition = new ChessPosition(newRow,newCol);
+                    if(board.getPiece(newPosition) != null && board.getPiece(newPosition).color != this.color){
+                        if ((newRow == 8 && board.getPiece(myPosition).color == ChessGame.TeamColor.WHITE) || (newRow == 1 && board.getPiece(newPosition).color == ChessGame.TeamColor.BLACK)) {
+                            moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.QUEEN));
+                            moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.ROOK));
+                            moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.BISHOP));
+                            moveOptions.add(new ChessMove(myPosition, newPosition, PieceType.KNIGHT));
+                        } else {
+                            moveOptions.add(new ChessMove(myPosition, newPosition, null));
+                        }
+                    }
+                }
+            }
         }
         return moveOptions;
     }
